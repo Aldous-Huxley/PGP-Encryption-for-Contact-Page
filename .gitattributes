@@ -1,5 +1,5 @@
 # File: .gitattributes
-# Path: pgp-encryption-for-contact-page/.gitattributes
+# Path: blockstream-technologies-encrypted-contact-form-for-pgp/.gitattributes
 # Normalize line endings
 * text=auto eol=lf
 *.png binary
@@ -19,4 +19,5 @@
 /composer.lock      export-ignore
 /phpcs.xml.dist     export-ignore
 /vendor             export-ignore
+/node_modules       export-ignore
 /build              export-ignore

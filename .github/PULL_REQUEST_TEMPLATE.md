@@ -7,7 +7,7 @@
 - [ ] Official Plugin Check reports no errors
 - [ ] Every source file keeps its `File:` / `Path:` header comment
 - [ ] Output is escaped, input is sanitized, nonces/capabilities are checked
-- [ ] User-facing strings use the `pgp-encryption-for-contact-page` text domain
+- [ ] User-facing strings use the `blockstream-technologies-encrypted-contact-form-for-pgp` text domain
 - [ ] No email addresses or message contents are logged (use `pgp_ecp_log()`)
 - [ ] No remote scripts, styles or fonts are added
 - [ ] `readme.txt` / `CHANGELOG.md` are updated if behaviour changes

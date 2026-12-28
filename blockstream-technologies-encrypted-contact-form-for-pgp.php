@@ -1,11 +1,11 @@
 <?php
 /**
- * File: pgp-encryption-for-contact-page.php
- * Path: pgp-encryption-for-contact-page/pgp-encryption-for-contact-page.php
+ * File: blockstream-technologies-encrypted-contact-form-for-pgp.php
+ * Path: blockstream-technologies-encrypted-contact-form-for-pgp/blockstream-technologies-encrypted-contact-form-for-pgp.php
  *
- * Plugin Name:       PGP Encryption for Contact Page
- * Plugin URI:        https://blockstreamtechnologies.llc/pgp-encryption-for-wordpress-contact-pages/
- * Description:       Adds PGP encryption to WordPress contact forms, allowing secure email communication with public key encryption. <strong>Like this plugin? Please <a href="https://buymeacoffee.com/stanghellini" title="Buy the developer of PGP Encryption for Contact Page a coffee">donate</a>. &hearts; Thank you!</strong>
+ * Plugin Name:       Blockstream Technologies Encrypted Contact Form for PGP
+ * Plugin URI:        https://blockstreamtechnologies.llc
+ * Description:       Provides a standalone contact form that encrypts each message with your OpenPGP public key before it is emailed. Place the form on any page with the plugin shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins. <strong>Like this plugin? Please <a href="https://buymeacoffee.com/stanghellini" title="Buy the developer of Blockstream Technologies Encrypted Contact Form for PGP a coffee">donate</a>. &hearts; Thank you!</strong>
  * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,9 +13,9 @@
  * Author URI:        https://blockstreamtechnologies.llc
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       pgp-encryption-for-contact-page
+ * Text Domain:       blockstream-technologies-encrypted-contact-form-for-pgp
  *
- * @package PGP_Encryption_For_Contact_Page
+ * @package PGP_ECP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +28,43 @@ define( 'PGP_ECP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PGP_ECP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
+ * Rename nested option keys that previously used the short pgp_ prefix.
+ *
+ * @return void
+ */
+function pgp_ecp_migrate_option_keys() {
+	$options = get_option( 'pgp_ecp_options', null );
+	if ( ! is_array( $options ) ) {
+		return;
+	}
+
+	$map     = array(
+		'pgp_public_key'           => 'pgp_ecp_public_key',
+		'pgp_recipient_email'      => 'pgp_ecp_recipient_email',
+		'pgp_admin_url'            => 'pgp_ecp_admin_url',
+		'pgp_enable_debugging'     => 'pgp_ecp_enable_debugging',
+		'pgp_enable_turnstile'     => 'pgp_ecp_enable_turnstile',
+		'pgp_turnstile_site_key'   => 'pgp_ecp_turnstile_site_key',
+		'pgp_turnstile_secret_key' => 'pgp_ecp_turnstile_secret_key',
+	);
+	$changed = false;
+
+	foreach ( $map as $old_key => $new_key ) {
+		if ( array_key_exists( $old_key, $options ) ) {
+			if ( ! array_key_exists( $new_key, $options ) ) {
+				$options[ $new_key ] = $options[ $old_key ];
+			}
+			unset( $options[ $old_key ] );
+			$changed = true;
+		}
+	}
+
+	if ( $changed ) {
+		update_option( 'pgp_ecp_options', $options );
+	}
+}
+
+/**
  * Check if debugging is enabled. Controlled only by the plugin's "Enable Debugging Logs"
  * admin option; independent of WP_DEBUG.
  *
@@ -35,7 +72,7 @@ define( 'PGP_ECP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
  */
 function pgp_ecp_is_debug_enabled() {
 	$options = get_option( 'pgp_ecp_options', array() );
-	return ! empty( $options['pgp_enable_debugging'] );
+	return ! empty( $options['pgp_ecp_enable_debugging'] );
 }
 
 /**
@@ -214,6 +251,7 @@ register_deactivation_hook( __FILE__, array( 'PGP_ECP_Deactivator', 'deactivate'
  * @return void
  */
 function pgp_ecp_init() {
+	pgp_ecp_migrate_option_keys();
 	pgp_ecp_log( 'Plugin initialized; initializing admin and frontend' );
 
 	// Check for the gnupg extension.
@@ -239,7 +277,7 @@ add_action( 'plugins_loaded', 'pgp_ecp_init' );
 function pgp_ecp_missing_gnupg_notice() {
 	?>
 	<div class="notice notice-error">
-		<p><?php esc_html_e( 'PGP Encryption for Contact Page requires the PHP gnupg extension. Please install it to use this plugin.', 'pgp-encryption-for-contact-page' ); ?></p>
+		<p><?php esc_html_e( 'Blockstream Technologies Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it to use this plugin.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
 	</div>
 	<?php
 }

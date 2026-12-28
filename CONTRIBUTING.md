@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve **PGP Encryption for Contact Page**!
+Thanks for helping improve **Blockstream Technologies Encrypted Contact Form for PGP**!
 
 ## Ground rules
 
@@ -8,13 +8,13 @@ Thanks for helping improve **PGP Encryption for Contact Page**!
 - **Security:**
   - escape all output and sanitize all input;
   - check nonces and capabilities for every action.
-- **Translation:** use the text domain `pgp-encryption-for-contact-page` for user-facing strings.
+- **Translation:** use the text domain `blockstream-technologies-encrypted-contact-form-for-pgp` for user-facing strings.
 - **Logging:** never log email addresses or message contents. Always log through `pgp_ecp_log()`, which only writes when the admin enables debugging and redacts emails.
 - **No remote assets:** don't load remote scripts, styles or fonts. The only exception is the opt-in Cloudflare Turnstile script.
 - **Header comments:** keep the `File:` / `Path:` header comment at the top of every source file, for example:
   ```php
   // File: class-pgp-ecp-frontend.php
-  // Path: pgp-encryption-for-contact-page/includes/class-pgp-ecp-frontend.php
+  // Path: blockstream-technologies-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-frontend.php
   ```
 - **Docs:** update `readme.txt` and `CHANGELOG.md` when behaviour changes.
 
@@ -35,7 +35,7 @@ vendor/bin/phpcbf     # auto-fix, or: composer lint:fix
 Install the official [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin on a test site, then run:
 
 ```bash
-wp plugin check pgp-encryption-for-contact-page
+wp plugin check blockstream-technologies-encrypted-contact-form-for-pgp
 ```
 
 The PHP checks should report 0 issues and Plugin Check should report no errors.

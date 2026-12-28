@@ -1,5 +1,5 @@
 /* File: frontend.js */
-/* Path: pgp-encryption-for-contact-page/assets/js/frontend.js */
+/* Path: blockstream-technologies-encrypted-contact-form-for-pgp/assets/js/frontend.js */
 
 jQuery(document).ready(function($) {
     // Check if debugging is enabled (passed from wp_localize_script)

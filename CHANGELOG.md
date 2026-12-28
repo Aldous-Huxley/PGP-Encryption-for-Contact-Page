@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **PGP Encryption for Contact Page** are documented here.
+All notable changes to **Blockstream Technologies Encrypted Contact Form for PGP** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [2.1.0] - 2026-10-10
@@ -14,10 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - email addresses are always redacted;
   - it can be viewed and deleted from the settings page.
 - A local "Buy me a coffee" button was added, and the donation link moved from PayPal to Buy Me a Coffee.
-- The PGP encryption, contact form, Turnstile CAPTCHA and settings work as before. Option names are unchanged.
+- The OpenPGP encryption, standalone contact form, Turnstile CAPTCHA and settings work as before.
+- WordPress.org pre-review: display name, slug, text domain, descriptions, FAQ, and prefixes were updated. Nested setting keys and shortcodes now use `pgp_ecp`. Existing `pgp_*` nested keys are migrated on load.
 
 ### Added
-- **`[pgp_public_key]` shortcode restored** (it was in 1.0.0 and missing in 2.0.x). It shows the armored public key saved in the settings inside `<pre class="pgp-ecp-public-key">`, escaped with `esc_html`. With no key saved it shows the translatable "No public key available." The output matches 1.0.0, with a CSS class and styling added.
+- **`[pgp_ecp_public_key]` shortcode restored** (it was in 1.0.0 and missing in 2.0.x). It shows the armored public key saved in the settings inside `<pre class="pgp-ecp-public-key">`, escaped with `esc_html`. With no key saved it shows the translatable "No public key available." The output matches 1.0.0, with a CSS class and styling added.
 - **Private debug log:** written to `wp-content/uploads/pgp-ecp-logs/debug-<random>.log`.
   - The file name comes from the site's secret salts via `wp_hash()`, so it can't be guessed.
   - The folder is protected by `index.php` and a deny-all `.htaccess`.
@@ -39,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 - **License:** MIT → **GPL-2.0-or-later**, in both the plugin header and the readme.
-- **Text domain:** `pgp-encryption` → **`pgp-encryption-for-contact-page`**. All user-visible PHP strings and the JS alert strings are now translatable.
+- **Text domain:** `pgp-encryption` → **`blockstream-technologies-encrypted-contact-form-for-pgp`**. All user-visible PHP strings and the JS alert strings are now translatable.
 - **Readme headers:**
   - `Tested up to: 7.1`, the latest WordPress release as of 2026-10-10. The invalid duplicate `Tested up to: 8.4` was removed.
   - `Requires PHP: 7.4` (was 8.2).
@@ -53,7 +54,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Donate link:** PayPal → `https://buymeacoffee.com/stanghellini`. The link title no longer names the wrong plugin.
 - **Turnstile script handle:** `cf-turnstile` → `pgp-ecp-cf-turnstile`. Cloudflare URLs are now class constants.
 - **Code style:** every PHP file was reformatted to WordPress Coding Standards (tabs, Yoda conditions, `array()`, docblocks). Logic was kept the same, apart from the fixes listed below.
-- **File header comments:** now `File:` / `Path: pgp-encryption-for-contact-page/...` (lowercase folder name). JS headers use `/* */`.
+- **File header comments:** now `File:` / `Path: blockstream-technologies-encrypted-contact-form-for-pgp/...` (lowercase folder name). JS headers use `/* */`.
 - **Settings page description text** under "Enable Debugging Logs": it explains that the option only enables the plugin's private log, does not enable or change WP_DEBUG, never writes to `debug.log`, and redacts emails.
 
 ### Fixed
@@ -107,12 +108,12 @@ The "debug code" (`error_log`) warning was authorized by the plugin owner, becau
 2. **WP_DEBUG is no longer involved.** The checkbox alone turns the plugin's log on or off. It doesn't change WP_DEBUG and never writes to `wp-content/debug.log`.
 3. **Logs now live in `wp-content/uploads/pgp-ecp-logs/`** with email addresses redacted. Use View/Delete on the settings page, and turn debugging off when finished. While debugging is on, a new log starts on the next request after a delete.
 4. **On Nginx,** `.htaccess` is ignored. Add a server rule denying `/wp-content/uploads/pgp-ecp-logs/`.
-5. **The text domain changed** to `pgp-encryption-for-contact-page`. Any existing translation files under the old `pgp-encryption` domain won't apply.
+5. **The text domain changed** to `blockstream-technologies-encrypted-contact-form-for-pgp`. Any existing translation files under the old `pgp-encryption` domain won't apply.
 6. **Requires PHP 7.4** or later (tested up to PHP 8.4.26), plus the PHP `gnupg` extension (tested with ext 1.5.2, GPGME 1.24.2, GnuPG 2.4.7).
 7. **The license is now GPL-2.0-or-later** (was MIT).
 8. **The Turnstile script handle** is now `pgp-ecp-cf-turnstile`. This only matters if custom code dequeued `cf-turnstile`.
 9. **The settings page now loads `admin.css`,** so its layout looks slightly different, and it shows the Buy me a coffee button.
-10. **Settings and option names are unchanged** (`pgp_ecp_options`). No reconfiguration is needed after upgrading.
+10. **The top-level option remains** `pgp_ecp_options`. Nested keys now use the `pgp_ecp_` prefix and are migrated automatically from the earlier `pgp_*` keys. Shortcodes are now `[pgp_ecp_contact_form]` and `[pgp_ecp_public_key]`.
 
 ### Testing performed
 - `php -l` on all 7 PHP files: no syntax errors (PHP 8.4.26).
@@ -150,7 +151,7 @@ The "debug code" (`error_log`) warning was authorized by the plugin owner, becau
 
   A forged-nonce notice prints nothing.
 - Uninstall: the option and the log folder were removed.
-- `[pgp_public_key]`: renders the saved key; injected `<script>`/`<b>` markup is escaped (raw `<script>` count 0); empty or missing key shows "No public key available."; `[pgp_contact_form]` still renders.
+- `[pgp_ecp_public_key]`: renders the saved key; injected `<script>`/`<b>` markup is escaped (raw `<script>` count 0); empty or missing key shows "No public key available."; `[pgp_ecp_contact_form]` still renders.
 - Buy me a coffee button (headless Chrome, as admin): correct colours, border, corners, link, new tab and rel; the Cookie font loaded; no remote requests from the plugin. Screenshot: `bmc-button.png`.
 - **Live site (by the plugin owner):** debug logging, View debug log and Delete debug log confirmed working.
 
@@ -170,16 +171,16 @@ The "debug code" (`error_log`) warning was authorized by the plugin owner, becau
 
 | File | Status | Changes |
 |---|---|---|
-| `pgp-encryption-for-contact-page.php` | Modified | Full plugin header (version 2.1.0, Requires at least 6.0, Requires PHP 7.4, GPL-2.0-or-later, License URI, Text Domain, Buy Me a Coffee donate link). Shared debug helpers: `pgp_ecp_is_debug_enabled`, `pgp_ecp_redact_email`, `pgp_ecp_scrub_emails`, `pgp_ecp_log_dir/_file`, `pgp_ecp_append_file`, `pgp_ecp_ensure_log_dir`, `pgp_ecp_log_status`, `pgp_ecp_log`. Named, escaped gnupg-missing notice. Init log moved into `pgp_ecp_init()`. |
+| `blockstream-technologies-encrypted-contact-form-for-pgp.php` | Modified | Full plugin header (version 2.1.0, Requires at least 6.0, Requires PHP 7.4, GPL-2.0-or-later, License URI, Text Domain, Buy Me a Coffee donate link). Shared debug helpers: `pgp_ecp_is_debug_enabled`, `pgp_ecp_redact_email`, `pgp_ecp_scrub_emails`, `pgp_ecp_log_dir/_file`, `pgp_ecp_append_file`, `pgp_ecp_ensure_log_dir`, `pgp_ecp_log_status`, `pgp_ecp_log`. Named, escaped gnupg-missing notice. Init log moved into `pgp_ecp_init()`. |
 | `uninstall.php` | Modified | Deletes the `pgp_ecp_options` option, the `pgp_ecp_temp_data` transient and the `uploads/pgp-ecp-logs/` folder. Prefixed globals. No logging. |
 | `readme.txt` | Modified | Headers (Contributors, Donate link, Tags, Tested up to 7.1, Requires PHP 7.4, Stable tag 2.1.0, GPL-2.0-or-later). New short description. Requirements, External services and Credits sections. Debug FAQ rewritten. 2.1.0 changelog and upgrade notice. Duplicate FAQ line removed. |
 | `includes/class-pgp-ecp-admin.php` | Modified | Escaping and i18n throughout. Sanitize callback unslashes and sanitizes. Capability check. Admin CSS enqueued. Admin JS gets a debug flag. Inline script removed. Debug Log box (status, size, View/Delete). `handle_view_log()` and `handle_delete_log()` handlers. Result notices. Log-write failure notice. Local Buy me a coffee button in the page header. Updated debug-field description. |
-| `includes/class-pgp-ecp-frontend.php` | Modified | Restored the `[pgp_public_key]` shortcode (`render_public_key()`). Unslash and sanitize, sanitized nonce, i18n'd messages and form labels. Turnstile URLs as constants (opt-in, justified phpcs:ignore). Handle `pgp-ecp-cf-turnstile`. Safe Turnstile response check. Redacted recipient. Extra success-path log lines. Localized JS strings. |
+| `includes/class-pgp-ecp-frontend.php` | Modified | Restored the `[pgp_ecp_public_key]` shortcode (`render_public_key()`). Unslash and sanitize, sanitized nonce, i18n'd messages and form labels. Turnstile URLs as constants (opt-in, justified phpcs:ignore). Handle `pgp-ecp-cf-turnstile`. Safe Turnstile response check. Redacted recipient. Extra success-path log lines. Localized JS strings. |
 | `includes/class-pgp-ecp-encryption.php` | Modified | WPCS formatting and docblocks. Shared logger. Behaviour unchanged. |
 | `includes/class-pgp-ecp-activator.php` | Modified | Escaped, translatable `wp_die()` message. Shared logger. Default options unchanged. |
 | `includes/class-pgp-ecp-deactivator.php` | Modified | WPCS formatting. Shared logger. Behaviour unchanged. |
 | `assets/css/admin.css` | Modified | Header path fixed. Header flex layout, local `@font-face` and Buy me a coffee button styles added. |
-| `assets/css/frontend.css` | Modified | Header path fixed. Styles for the `[pgp_public_key]` output added. |
+| `assets/css/frontend.css` | Modified | Header path fixed. Styles for the `[pgp_ecp_public_key]` output added. |
 | `assets/js/admin.js` | Modified | `/* */` header with lowercase path. Console output only when debug is on (`pgp_ecp_admin_vars.debug_enabled`). |
 | `assets/js/frontend.js` | Modified | `/* */` header with lowercase path. Error/AJAX console output only when debug is on. Localized alert strings. |
 | `assets/fonts/Cookie-Regular.ttf` | **Added** | Cookie font by Ania Kruk, unmodified, SIL OFL 1.1 (sha256 9daf3cc9…080e). |

@@ -1,11 +1,11 @@
 <?php
 /**
  * File: uninstall.php
- * Path: pgp-encryption-for-contact-page/uninstall.php
+ * Path: blockstream-technologies-encrypted-contact-form-for-pgp/uninstall.php
  *
  * Removes plugin data when the plugin is deleted.
  *
- * @package PGP_Encryption_For_Contact_Page
+ * @package PGP_ECP
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

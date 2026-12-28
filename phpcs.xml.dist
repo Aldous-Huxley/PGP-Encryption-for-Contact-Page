@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
 <!--
 	File: phpcs.xml.dist
-	Path: pgp-encryption-for-contact-page/phpcs.xml.dist
+	Path: blockstream-technologies-encrypted-contact-form-for-pgp/phpcs.xml.dist
 	PHPCS ruleset: WordPress Coding Standards 3 + PHPCompatibilityWP (PHP 7.4+).
 -->
-<ruleset name="PGP Encryption for Contact Page">
-	<description>Coding standards for PGP Encryption for Contact Page.</description>
+<ruleset name="Blockstream Technologies Encrypted Contact Form for PGP">
+	<description>Coding standards for Blockstream Technologies Encrypted Contact Form for PGP.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -25,7 +25,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="pgp-encryption-for-contact-page"/>
+				<element value="blockstream-technologies-encrypted-contact-form-for-pgp"/>
 			</property>
 		</properties>
 	</rule>

@@ -1,5 +1,5 @@
 # File: ci.yml
-# Path: pgp-encryption-for-contact-page/.github/workflows/ci.yml
+# Path: blockstream-technologies-encrypted-contact-form-for-pgp/.github/workflows/ci.yml
 # CI: PHP lint (7.4-8.4), PHPCS (WPCS 3 + PHPCompatibilityWP), official WordPress Plugin Check.
 name: CI
 
@@ -81,8 +81,8 @@ jobs:
           wp --info
       - name: Build distributable plugin (respects .gitattributes export-ignore)
         run: |
-          mkdir -p build/pgp-encryption-for-contact-page
-          git archive HEAD | tar -x -C build/pgp-encryption-for-contact-page
+          mkdir -p build/blockstream-technologies-encrypted-contact-form-for-pgp
+          git archive HEAD | tar -x -C build/blockstream-technologies-encrypted-contact-form-for-pgp
           find build -type f | sort
       - name: Set up WordPress (latest) with SQLite and Plugin Check
         run: |
@@ -98,14 +98,14 @@ jobs:
           curl -sSfL -o /tmp/plugin-check.zip https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip
           unzip -q /tmp/plugin-check.zip -d wp-content/plugins
           wp plugin activate plugin-check
-          cp -r "$GITHUB_WORKSPACE/build/pgp-encryption-for-contact-page" wp-content/plugins/
-          wp plugin activate pgp-encryption-for-contact-page
+          cp -r "$GITHUB_WORKSPACE/build/blockstream-technologies-encrypted-contact-form-for-pgp" wp-content/plugins/
+          wp plugin activate blockstream-technologies-encrypted-contact-form-for-pgp
           wp core version --extra
           wp plugin list
       - name: Run Plugin Check
         run: |
           cd "$RUNNER_TEMP/wp"
-          wp plugin check pgp-encryption-for-contact-page --include-experimental --include-low-severity-errors | tee /tmp/plugin-check.txt
+          wp plugin check blockstream-technologies-encrypted-contact-form-for-pgp --include-experimental --include-low-severity-errors | tee /tmp/plugin-check.txt
           if ! grep -q "No errors found" /tmp/plugin-check.txt; then
             echo "::error::Plugin Check reported issues (see output above)."
             exit 1
