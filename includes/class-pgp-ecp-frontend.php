@@ -123,6 +123,13 @@ class PGP_ECP_Frontend {
 			<?php wp_nonce_field( 'pgp_ecp_submit_form', 'pgp_ecp_nonce' ); ?>
 			<button type="submit"><?php esc_html_e( 'Submit', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></button>
 		</form>
+		<?php if ( ! empty( $options['pgp_ecp_show_powered_by'] ) ) : ?>
+			<p class="pgp-ecp-powered-by">
+				<a href="<?php echo esc_url( PGP_ECP_PLUGIN_URI ); ?>" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e( 'Powered by Blockstream Technologies Encrypted Contact Form for PGP', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?>
+				</a>
+			</p>
+		<?php endif; ?>
 		<?php
 		return ob_get_clean();
 	}

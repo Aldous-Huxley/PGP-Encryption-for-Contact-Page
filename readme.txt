@@ -26,6 +26,7 @@ Requires PHP 7.4 or later (tested up to PHP 8.4) and the PHP gnupg extension. Se
 * Admin settings for your OpenPGP public key, recipient email, and optional Cloudflare Turnstile
 * Enable/disable Turnstile CAPTCHA via a checkbox in Settings > Encrypted Contact
 * Enable/disable detailed debugging logs (no `WP_DEBUG` needed); logs go to a private, protected plugin log file with email addresses redacted, and can be viewed or deleted from the settings page
+* Optional "Powered by" credit on the public form, off by default
 * Optional custom admin URL for WordPress admin login obfuscation
 * AJAX-powered form submission for seamless user experience
 * Responsive, styled form that integrates with your theme
@@ -46,9 +47,10 @@ Once installed, configure the plugin in **Settings > Encrypted Contact**, then a
 5. Enter the recipient email address that should receive the encrypted messages.
 6. Optionally enable Cloudflare Turnstile and enter your Site Key and Secret Key from the [Cloudflare Dashboard](https://dash.cloudflare.com/turnstile).
 7. Optionally enable debugging logs while you test, then turn them off when you are finished.
-8. Click **Save Changes**.
-9. Create or edit a page or post, add the shortcode `[pgp_ecp_contact_form]`, and publish it. The standalone encrypted contact form appears on that page.
-10. Optionally add `[pgp_ecp_public_key]` to a page if you want visitors to see your saved public key.
+8. Optionally check **Show Powered By Credit** if you want a "Powered by" link at the bottom of the public form. This is off by default and is not required.
+9. Click **Save Changes**.
+10. Create or edit a page or post, add the shortcode `[pgp_ecp_contact_form]`, and publish it. The standalone encrypted contact form appears on that page.
+11. Optionally add `[pgp_ecp_public_key]` to a page if you want visitors to see your saved public key.
 
 This plugin does not add encryption to Contact Form 7 or other third-party forms. Use the shortcode above to place this plugin's own form.
 
@@ -112,6 +114,7 @@ Service provided by Cloudflare, Inc.: [Terms of Service](https://www.cloudflare.
 
 == Changelog ==
 = 2.1.0 =
+* Added an optional "Powered by" credit on the public contact form. The setting is off by default and is never required.
 * WordPress.org pre-review: renamed the plugin to Blockstream Technologies Encrypted Contact Form for PGP, slug and text domain `blockstream-technologies-encrypted-contact-form-for-pgp`.
 * Description, installation, and FAQ now state that this is a standalone shortcode form and that it does not modify Contact Form 7 or other third-party contact form plugins.
 * Shortcodes, nested setting keys, and related CSS/HTML IDs now use the `pgp_ecp` prefix (`[pgp_ecp_contact_form]`, `[pgp_ecp_public_key]`).

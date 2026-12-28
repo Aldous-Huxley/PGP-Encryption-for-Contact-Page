@@ -41,6 +41,7 @@ class PGP_ECP_Activator {
 				'pgp_ecp_enable_turnstile'     => 0,
 				'pgp_ecp_turnstile_site_key'   => '',
 				'pgp_ecp_turnstile_secret_key' => '',
+				'pgp_ecp_show_powered_by'      => 0,
 			);
 			update_option( 'pgp_ecp_options', $options );
 			pgp_ecp_log( 'Default options set during activation' );

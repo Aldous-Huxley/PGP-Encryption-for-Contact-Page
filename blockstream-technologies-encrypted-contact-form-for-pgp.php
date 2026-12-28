@@ -4,7 +4,7 @@
  * Path: blockstream-technologies-encrypted-contact-form-for-pgp/blockstream-technologies-encrypted-contact-form-for-pgp.php
  *
  * Plugin Name:       Blockstream Technologies Encrypted Contact Form for PGP
- * Plugin URI:        https://blockstreamtechnologies.llc
+ * Plugin URI:        https://blockstreamtechnologies.llc/pgp-encryption-for-wordpress-contact-pages/
  * Description:       Provides a standalone contact form that encrypts each message with your OpenPGP public key before it is emailed. Place the form on any page with the plugin shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins. <strong>Like this plugin? Please <a href="https://buymeacoffee.com/stanghellini" title="Buy the developer of Blockstream Technologies Encrypted Contact Form for PGP a coffee">donate</a>. &hearts; Thank you!</strong>
  * Version:           2.1.0
  * Requires at least: 6.0
@@ -26,6 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'PGP_ECP_VERSION', '2.1.0' );
 define( 'PGP_ECP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PGP_ECP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'PGP_ECP_PLUGIN_URI', 'https://blockstreamtechnologies.llc/pgp-encryption-for-wordpress-contact-pages/' );
 
 /**
  * Rename nested option keys that previously used the short pgp_ prefix.

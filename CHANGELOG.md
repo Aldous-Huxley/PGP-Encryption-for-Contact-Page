@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A local "Buy me a coffee" button was added, and the donation link moved from PayPal to Buy Me a Coffee.
 - The OpenPGP encryption, standalone contact form, Turnstile CAPTCHA and settings work as before.
 - WordPress.org pre-review: display name, slug, text domain, descriptions, FAQ, and prefixes were updated. Nested setting keys and shortcodes now use `pgp_ecp`. Existing `pgp_*` nested keys are migrated on load.
+- Optional front-end "Powered by" credit (`pgp_ecp_show_powered_by`), off by default.
 
 ### Added
 - **`[pgp_ecp_public_key]` shortcode restored** (it was in 1.0.0 and missing in 2.0.x). It shows the armored public key saved in the settings inside `<pre class="pgp-ecp-public-key">`, escaped with `esc_html`. With no key saved it shows the translatable "No public key available." The output matches 1.0.0, with a CSS class and styling added.

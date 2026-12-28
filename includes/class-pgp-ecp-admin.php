@@ -315,6 +315,7 @@ class PGP_ECP_Admin {
 			'pgp_ecp_enable_turnstile'     => array( __( 'Enable Cloudflare Turnstile', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_enable_turnstile_field' ),
 			'pgp_ecp_turnstile_site_key'   => array( __( 'Cloudflare Turnstile Site Key', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_turnstile_site_key_field' ),
 			'pgp_ecp_turnstile_secret_key' => array( __( 'Cloudflare Turnstile Secret Key', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_turnstile_secret_key_field' ),
+			'pgp_ecp_show_powered_by'      => array( __( 'Show Powered By Credit', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_show_powered_by_field' ),
 		);
 
 		foreach ( $fields as $id => $field ) {
@@ -361,6 +362,7 @@ class PGP_ECP_Admin {
 		$sanitized['pgp_ecp_enable_turnstile']     = isset( $input['pgp_ecp_enable_turnstile'] ) ? 1 : 0;
 		$sanitized['pgp_ecp_turnstile_site_key']   = sanitize_text_field( isset( $input['pgp_ecp_turnstile_site_key'] ) ? $input['pgp_ecp_turnstile_site_key'] : '' );
 		$sanitized['pgp_ecp_turnstile_secret_key'] = sanitize_text_field( isset( $input['pgp_ecp_turnstile_secret_key'] ) ? $input['pgp_ecp_turnstile_secret_key'] : '' );
+		$sanitized['pgp_ecp_show_powered_by']      = ! empty( $input['pgp_ecp_show_powered_by'] ) ? 1 : 0;
 
 		pgp_ecp_log( 'Turnstile site key length: ' . strlen( $sanitized['pgp_ecp_turnstile_site_key'] ) . ', first 5 chars: ' . substr( $sanitized['pgp_ecp_turnstile_site_key'], 0, 5 ) );
 		pgp_ecp_log( 'Turnstile secret key length: ' . strlen( $sanitized['pgp_ecp_turnstile_secret_key'] ) );
@@ -653,6 +655,20 @@ class PGP_ECP_Admin {
 			);
 			?>
 		</p>
+		<?php
+	}
+
+	/**
+	 * Render the optional front-end credit checkbox. Off by default (Plugin Guideline 10).
+	 *
+	 * @return void
+	 */
+	public function render_show_powered_by_field() {
+		pgp_ecp_log( 'render_show_powered_by_field called' );
+		?>
+		<input type="checkbox" id="pgp_ecp_show_powered_by" name="pgp_ecp_options[pgp_ecp_show_powered_by]" value="1" <?php checked( ! empty( $this->get_option_value( 'pgp_ecp_show_powered_by' ) ) ); ?> />
+		<label for="pgp_ecp_show_powered_by"><?php esc_html_e( 'Show a "Powered by" credit at the bottom of the public contact form', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
+		<p class="description"><?php esc_html_e( 'Optional. This credit is off by default and is never required for the form to work. Check this box only if you want visitors to see a link to the plugin webpage.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 }

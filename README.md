@@ -88,6 +88,7 @@ Go to **Settings → Encrypted Contact**:
 | **Custom Admin URL** | Only if your admin isn't at `/wp-admin`. Invalid URLs are cleared on save. |
 | **Enable Cloudflare Turnstile** | Turns the CAPTCHA on or off. When on, enter your **Site Key** and **Secret Key** from the [Cloudflare dashboard](https://dash.cloudflare.com/turnstile). |
 | **Enable Debugging Logs** | Turns the plugin's own private log on or off (see below). |
+| **Show Powered By Credit** | Optional. Off by default. When enabled, shows "Powered by Blockstream Technologies Encrypted Contact Form for PGP" at the bottom of the public form, linking to the plugin webpage. Never required for the form to work. |
 
 ### Debug log
 
