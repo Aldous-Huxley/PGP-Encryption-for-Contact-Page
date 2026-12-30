@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with Blockstream Technologies Encrypted Contact Form for PGP
+description: Report a problem with BST Encrypted Contact Form for PGP
 labels: ["bug"]
 body:
   - type: markdown
@@ -40,7 +40,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Go to Settings > Encrypted Contact
+        1. Go to Settings > BST Encrypted Contact
         2. ...
     validations:
       required: true

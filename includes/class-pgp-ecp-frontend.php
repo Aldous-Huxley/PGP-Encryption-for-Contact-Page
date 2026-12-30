@@ -1,7 +1,7 @@
 <?php
 /**
  * File: class-pgp-ecp-frontend.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-frontend.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-frontend.php
  *
  * @package PGP_ECP
  */
@@ -39,8 +39,8 @@ class PGP_ECP_Frontend {
 	 */
 	public function __construct() {
 		pgp_ecp_log( 'PGP_ECP_Frontend constructor called' );
-		add_shortcode( 'pgp_ecp_contact_form', array( $this, 'render_contact_form' ) );
-		add_shortcode( 'pgp_ecp_public_key', array( $this, 'render_public_key' ) );
+		add_shortcode( 'bst_encrypted_contact_form_for_pgp', array( $this, 'render_contact_form' ) );
+		add_shortcode( 'bst_encrypted_contact_form_for_pgp_public_key', array( $this, 'render_public_key' ) );
 		add_action( 'wp_ajax_pgp_ecp_submit_form', array( $this, 'handle_form_submission' ) );
 		add_action( 'wp_ajax_nopriv_pgp_ecp_submit_form', array( $this, 'handle_form_submission' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
@@ -52,7 +52,7 @@ class PGP_ECP_Frontend {
 	 * @return void
 	 */
 	public function enqueue_scripts() {
-		pgp_ecp_log( 'Enqueuing assets for pgp_ecp_contact_form shortcode' );
+		pgp_ecp_log( 'Enqueuing assets for bst_encrypted_contact_form_for_pgp shortcode' );
 		wp_enqueue_style( 'pgp-ecp-frontend', PGP_ECP_PLUGIN_URL . 'assets/css/frontend.css', array(), PGP_ECP_VERSION );
 
 		$options          = get_option( 'pgp_ecp_options', array() );
@@ -73,8 +73,8 @@ class PGP_ECP_Frontend {
 				'ajax_url'      => $custom_admin_url,
 				'nonce'         => wp_create_nonce( 'pgp_ecp_submit_form' ),
 				'debug_enabled' => pgp_ecp_is_debug_enabled(),
-				'error_prefix'  => __( 'Error: ', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
-				'ajax_error'    => __( 'Error: Failed to submit the form. Please try again.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				'error_prefix'  => __( 'Error: ', 'bst-encrypted-contact-form-for-pgp' ),
+				'ajax_error'    => __( 'Error: Failed to submit the form. Please try again.', 'bst-encrypted-contact-form-for-pgp' ),
 			)
 		);
 
@@ -96,7 +96,7 @@ class PGP_ECP_Frontend {
 		$options = get_option( 'pgp_ecp_options', array() );
 		if ( empty( $options['pgp_ecp_public_key'] ) ) {
 			pgp_ecp_log( 'PGP encryption not configured properly' );
-			return '<p>' . esc_html__( 'Error: PGP encryption is not configured properly. Please set a valid PGP public key in the admin settings.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) . '</p>';
+			return '<p>' . esc_html__( 'Error: PGP encryption is not configured properly. Please set a valid PGP public key in the admin settings.', 'bst-encrypted-contact-form-for-pgp' ) . '</p>';
 		}
 
 		$turnstile_site_key = ( ! empty( $options['pgp_ecp_enable_turnstile'] ) && ! empty( $options['pgp_ecp_turnstile_site_key'] ) ) ? $options['pgp_ecp_turnstile_site_key'] : '';
@@ -105,13 +105,13 @@ class PGP_ECP_Frontend {
 		ob_start();
 		?>
 		<form id="pgp-ecp-contact-form" method="post" action="">
-			<label for="pgp-ecp-name"><?php esc_html_e( 'Name:', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
+			<label for="pgp-ecp-name"><?php esc_html_e( 'Name:', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
 			<input type="text" id="pgp-ecp-name" name="pgp_ecp_name" required>
-			<label for="pgp-ecp-email"><?php esc_html_e( 'Email:', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
+			<label for="pgp-ecp-email"><?php esc_html_e( 'Email:', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
 			<input type="email" id="pgp-ecp-email" name="pgp_ecp_email" required>
-			<label for="pgp-ecp-subject"><?php esc_html_e( 'Subject:', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
+			<label for="pgp-ecp-subject"><?php esc_html_e( 'Subject:', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
 			<input type="text" id="pgp-ecp-subject" name="pgp_ecp_subject" required>
-			<label for="pgp-ecp-message"><?php esc_html_e( 'Message:', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
+			<label for="pgp-ecp-message"><?php esc_html_e( 'Message:', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
 			<textarea id="pgp-ecp-message" name="pgp_ecp_message" required></textarea>
 			<?php if ( ! empty( $turnstile_site_key ) ) : ?>
 				<div class="cf-turnstile" data-sitekey="<?php echo esc_attr( $turnstile_site_key ); ?>"></div>
@@ -121,12 +121,12 @@ class PGP_ECP_Frontend {
 			<?php endif; ?>
 			<input type="hidden" name="action" value="pgp_ecp_submit_form">
 			<?php wp_nonce_field( 'pgp_ecp_submit_form', 'pgp_ecp_nonce' ); ?>
-			<button type="submit"><?php esc_html_e( 'Submit', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></button>
+			<button type="submit"><?php esc_html_e( 'Submit', 'bst-encrypted-contact-form-for-pgp' ); ?></button>
 		</form>
 		<?php if ( ! empty( $options['pgp_ecp_show_powered_by'] ) ) : ?>
 			<p class="pgp-ecp-powered-by">
 				<a href="<?php echo esc_url( PGP_ECP_PLUGIN_URI ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Powered by Blockstream Technologies Encrypted Contact Form for PGP', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?>
+					<?php esc_html_e( 'Powered by BST Encrypted Contact Form for PGP', 'bst-encrypted-contact-form-for-pgp' ); ?>
 				</a>
 			</p>
 		<?php endif; ?>
@@ -135,7 +135,7 @@ class PGP_ECP_Frontend {
 	}
 
 	/**
-	 * Render the [pgp_ecp_public_key] shortcode: the configured armored public key (restored from 1.0.0).
+	 * Render the [bst_encrypted_contact_form_for_pgp_public_key] shortcode: the configured armored public key (restored from 1.0.0).
 	 *
 	 * @return string
 	 */
@@ -144,7 +144,7 @@ class PGP_ECP_Frontend {
 		$public_key = isset( $options['pgp_ecp_public_key'] ) ? trim( (string) $options['pgp_ecp_public_key'] ) : '';
 
 		if ( '' === $public_key ) {
-			return '<p class="pgp-ecp-public-key-empty">' . esc_html__( 'No public key available.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) . '</p>';
+			return '<p class="pgp-ecp-public-key-empty">' . esc_html__( 'No public key available.', 'bst-encrypted-contact-form-for-pgp' ) . '</p>';
 		}
 
 		return '<pre class="pgp-ecp-public-key">' . esc_html( $public_key ) . '</pre>';
@@ -161,7 +161,7 @@ class PGP_ECP_Frontend {
 		$nonce = isset( $_POST['pgp_ecp_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['pgp_ecp_nonce'] ) ) : '';
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'pgp_ecp_submit_form' ) ) {
 			pgp_ecp_log( 'Nonce verification failed.' );
-			wp_send_json_error( array( 'message' => __( 'Nonce verification failed.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Nonce verification failed.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 		pgp_ecp_log( 'Nonce verified successfully' );
 
@@ -177,7 +177,7 @@ class PGP_ECP_Frontend {
 
 			if ( empty( $turnstile_token ) ) {
 				pgp_ecp_log( 'Cloudflare Turnstile token missing.' );
-				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed. Please complete the CAPTCHA.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed. Please complete the CAPTCHA.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 			}
 
 			$response = wp_remote_post(
@@ -192,13 +192,13 @@ class PGP_ECP_Frontend {
 
 			if ( is_wp_error( $response ) ) {
 				pgp_ecp_log( 'Turnstile verification failed: ' . $response->get_error_message() );
-				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 			}
 
 			$body = json_decode( wp_remote_retrieve_body( $response ), true );
 			if ( empty( $body['success'] ) ) {
 				pgp_ecp_log( 'Turnstile verification failed: ' . implode( ', ', isset( $body['error-codes'] ) ? (array) $body['error-codes'] : array( 'Unknown error' ) ) );
-				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+				wp_send_json_error( array( 'message' => __( 'CAPTCHA verification failed.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 			}
 
 			pgp_ecp_log( 'Turnstile token verified successfully' );
@@ -212,7 +212,7 @@ class PGP_ECP_Frontend {
 
 		if ( empty( $name ) || empty( $email ) || empty( $subject ) || empty( $message ) || ! is_email( $email ) ) {
 			pgp_ecp_log( 'Invalid form data.' );
-			wp_send_json_error( array( 'message' => __( 'Invalid form data.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid form data.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 		pgp_ecp_log( 'Form data validated successfully' );
 
@@ -223,7 +223,7 @@ class PGP_ECP_Frontend {
 
 		if ( ! $this->encryption->import_public_key() ) {
 			pgp_ecp_log( 'Failed to import PGP key.' );
-			wp_send_json_error( array( 'message' => __( 'Failed to import PGP key. Check server logs for details.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to import PGP key. Check server logs for details.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 
 		$full_message      = "Name: $name\nEmail: $email\nSubject: $subject\nMessage: $message";
@@ -231,26 +231,26 @@ class PGP_ECP_Frontend {
 
 		if ( ! $encrypted_message ) {
 			pgp_ecp_log( 'Message encryption failed.' );
-			wp_send_json_error( array( 'message' => __( 'Message encryption failed.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Message encryption failed.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 
 		$recipient_email = isset( $options['pgp_ecp_recipient_email'] ) ? $options['pgp_ecp_recipient_email'] : '';
 		if ( empty( $recipient_email ) ) {
 			pgp_ecp_log( 'Recipient email not set.' );
-			wp_send_json_error( array( 'message' => __( 'Recipient email not configured.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Recipient email not configured.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 
 		pgp_ecp_log( 'Attempting to send email to ' . pgp_ecp_redact_email( $recipient_email ) );
 
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
-		$sent    = wp_mail( $recipient_email, __( 'New Encrypted Contact Form Submission', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), $encrypted_message, $headers );
+		$sent    = wp_mail( $recipient_email, __( 'New Encrypted Contact Form Submission', 'bst-encrypted-contact-form-for-pgp' ), $encrypted_message, $headers );
 
 		if ( ! $sent ) {
 			pgp_ecp_log( 'Email sending failed.' );
-			wp_send_json_error( array( 'message' => __( 'Failed to send email.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to send email.', 'bst-encrypted-contact-form-for-pgp' ) ) );
 		}
 
 		pgp_ecp_log( 'Email sent successfully (wp_mail returned true) to ' . pgp_ecp_redact_email( $recipient_email ) );
-		wp_send_json_success( array( 'message' => __( 'Message sent successfully!', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Message sent successfully!', 'bst-encrypted-contact-form-for-pgp' ) ) );
 	}
 }

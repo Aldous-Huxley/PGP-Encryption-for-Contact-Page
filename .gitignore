@@ -1,5 +1,5 @@
 # File: .gitignore
-# Path: blockstream-technologies-encrypted-contact-form-for-pgp/.gitignore
+# Path: bst-encrypted-contact-form-for-pgp/.gitignore
 /vendor/
 /build/
 /node_modules/

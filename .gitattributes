@@ -1,5 +1,5 @@
 # File: .gitattributes
-# Path: blockstream-technologies-encrypted-contact-form-for-pgp/.gitattributes
+# Path: bst-encrypted-contact-form-for-pgp/.gitattributes
 # Normalize line endings
 * text=auto eol=lf
 *.png binary

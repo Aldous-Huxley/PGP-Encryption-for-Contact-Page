@@ -1,11 +1,11 @@
 <?php
 /**
- * File: blockstream-technologies-encrypted-contact-form-for-pgp.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/blockstream-technologies-encrypted-contact-form-for-pgp.php
+ * File: bst-encrypted-contact-form-for-pgp.php
+ * Path: bst-encrypted-contact-form-for-pgp/bst-encrypted-contact-form-for-pgp.php
  *
- * Plugin Name:       Blockstream Technologies Encrypted Contact Form for PGP
+ * Plugin Name:       BST Encrypted Contact Form for PGP
  * Plugin URI:        https://blockstreamtechnologies.llc/pgp-encryption-for-wordpress-contact-pages/
- * Description:       Provides a standalone contact form that encrypts each message with your OpenPGP public key before it is emailed. Place the form on any page with the plugin shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins. <strong>Like this plugin? Please <a href="https://buymeacoffee.com/stanghellini" title="Buy the developer of Blockstream Technologies Encrypted Contact Form for PGP a coffee">donate</a>. &hearts; Thank you!</strong>
+ * Description:       Provides a standalone contact form that encrypts each message with your OpenPGP public key before it is emailed. Place the form on any page with the plugin shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins. <strong>Like this plugin? Please <a href="https://buymeacoffee.com/stanghellini" title="Buy the developer of BST Encrypted Contact Form for PGP a coffee">donate</a>. &hearts; Thank you!</strong>
  * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@
  * Author URI:        https://blockstreamtechnologies.llc
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       blockstream-technologies-encrypted-contact-form-for-pgp
+ * Text Domain:       bst-encrypted-contact-form-for-pgp
  *
  * @package PGP_ECP
  */
@@ -278,7 +278,7 @@ add_action( 'plugins_loaded', 'pgp_ecp_init' );
 function pgp_ecp_missing_gnupg_notice() {
 	?>
 	<div class="notice notice-error">
-		<p><?php esc_html_e( 'Blockstream Technologies Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it to use this plugin.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<p><?php esc_html_e( 'BST Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it to use this plugin.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 	</div>
 	<?php
 }

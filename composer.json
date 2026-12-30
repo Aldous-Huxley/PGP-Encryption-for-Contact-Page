@@ -1,6 +1,6 @@
 {
-    "name": "aldous-huxley/blockstream-technologies-encrypted-contact-form-for-pgp",
-    "description": "Development tooling (coding standards) for the Blockstream Technologies Encrypted Contact Form for PGP WordPress plugin. Not required at runtime.",
+    "name": "aldous-huxley/bst-encrypted-contact-form-for-pgp",
+    "description": "Development tooling (coding standards) for the BST Encrypted Contact Form for PGP WordPress plugin. Not required at runtime.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require-dev": {

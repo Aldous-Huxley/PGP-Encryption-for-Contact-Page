@@ -1,5 +1,5 @@
 /* File: admin.js */
-/* Path: blockstream-technologies-encrypted-contact-form-for-pgp/assets/js/admin.js */
+/* Path: bst-encrypted-contact-form-for-pgp/assets/js/admin.js */
 
 jQuery(document).ready(function() {
     var isDebugEnabled = (typeof pgp_ecp_admin_vars !== 'undefined') && pgp_ecp_admin_vars.debug_enabled;

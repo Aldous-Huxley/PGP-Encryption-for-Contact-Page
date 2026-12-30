@@ -1,4 +1,4 @@
-<h1 align="center">Blockstream Technologies Encrypted Contact Form for PGP</h1>
+<h1 align="center">BST Encrypted Contact Form for PGP</h1>
 
 <p align="center">
   <strong>A WordPress contact form that PGP-encrypts every message on your server before it is emailed.</strong>
@@ -17,18 +17,18 @@
 
 ## Overview
 
-**Blockstream Technologies Encrypted Contact Form for PGP** provides a standalone contact form that you place on any page or post with a shortcode. When a visitor submits the form, the plugin encrypts the message with **your OpenPGP public key** using the PHP `gnupg` extension, and sends only the encrypted text by email. Only the holder of the matching private key can read it. The plugin does not retrofit or modify Contact Form 7 or other third-party contact form plugins.
+**BST Encrypted Contact Form for PGP** provides a standalone contact form that you place on any page or post with a shortcode. When a visitor submits the form, the plugin encrypts the message with **your OpenPGP public key** using the PHP `gnupg` extension, and sends only the encrypted text by email. Only the holder of the matching private key can read it. The plugin does not retrofit or modify Contact Form 7 or other third-party contact form plugins.
 
 Optional **Cloudflare Turnstile** CAPTCHA protects the form from spam. A built-in **private debug log** (with email addresses redacted) helps with troubleshooting.
 
 <p align="center">
-  <img src="docs/images/settings-page.png" alt="Settings page: Settings > Encrypted Contact" width="520">
+  <img src="docs/images/settings-page.png" alt="Settings page: Settings > BST Encrypted Contact" width="520">
 </p>
 
 ## Features
 
-- **Shortcode contact form:** `[pgp_ecp_contact_form]` (name, email, subject, message), submitted over AJAX.
-- **Public key display:** `[pgp_ecp_public_key]` shows your saved public key so visitors can encrypt to you directly.
+- **Shortcode contact form:** `[bst_encrypted_contact_form_for_pgp]` (name, email, subject, message), submitted over AJAX.
+- **Public key display:** `[bst_encrypted_contact_form_for_pgp_public_key]` shows your saved public key so visitors can encrypt to you directly.
 - **Server-side OpenPGP encryption** with the PHP `gnupg` extension. Each email body is an ASCII-armored PGP message (`-----BEGIN PGP MESSAGE-----`).
 - **Key check on save:** the armored public key is validated and test-imported when you save the settings.
 - **Optional Cloudflare Turnstile CAPTCHA,** verified on the server.
@@ -38,13 +38,13 @@ Optional **Cloudflare Turnstile** CAPTCHA protects the form from spam. A built-i
   - **email addresses are always redacted** (for example `a********@*****.com`) and message contents are never logged;
   - **View** and **Delete** buttons on the settings page, for administrators only.
 - **Security:** WordPress nonces, capability checks, input sanitization and output escaping. It passes the WordPress Plugin Check and the WordPress Coding Standards.
-- **Translation-ready** (text domain `blockstream-technologies-encrypted-contact-form-for-pgp`).
+- **Translation-ready** (text domain `bst-encrypted-contact-form-for-pgp`).
 - **Clean uninstall:** removes the plugin's options, transient and log folder.
 
 ## How it works
 
 ```
-Visitor fills in [pgp_ecp_contact_form]
+Visitor fills in [bst_encrypted_contact_form_for_pgp]
         │  AJAX POST (nonce, optional Turnstile token)
         ▼
 WordPress (admin-ajax.php)
@@ -70,16 +70,16 @@ If `gnupg` is not available, the plugin shows an admin notice and won't activate
 
 ## Installation
 
-1. Download the plugin zip from the [Releases](https://github.com/Aldous-Huxley/PGP-Encryption-for-Contact-Page/releases) page, or clone this repository into a folder named `blockstream-technologies-encrypted-contact-form-for-pgp`.
+1. Download the plugin zip from the [Releases](https://github.com/Aldous-Huxley/PGP-Encryption-for-Contact-Page/releases) page, or clone this repository into a folder named `bst-encrypted-contact-form-for-pgp`.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip, then **Activate**. Alternatively, upload the folder to `/wp-content/plugins/`.
-3. Configure it under **Settings → Encrypted Contact** (see below).
-4. Add `[pgp_ecp_contact_form]` to any page or post. Optionally, add `[pgp_ecp_public_key]` to publish your public key.
+3. Configure it under **Settings → BST Encrypted Contact** (see below).
+4. Add `[bst_encrypted_contact_form_for_pgp]` to any page or post. Optionally, add `[bst_encrypted_contact_form_for_pgp_public_key]` to publish your public key.
 
 This plugin supplies its own form. It does not add encryption to Contact Form 7 or other third-party contact form plugins.
 
 ## Configuration
 
-Go to **Settings → Encrypted Contact**:
+Go to **Settings → BST Encrypted Contact**:
 
 | Setting | Description |
 |---|---|
@@ -88,7 +88,7 @@ Go to **Settings → Encrypted Contact**:
 | **Custom Admin URL** | Only if your admin isn't at `/wp-admin`. Invalid URLs are cleared on save. |
 | **Enable Cloudflare Turnstile** | Turns the CAPTCHA on or off. When on, enter your **Site Key** and **Secret Key** from the [Cloudflare dashboard](https://dash.cloudflare.com/turnstile). |
 | **Enable Debugging Logs** | Turns the plugin's own private log on or off (see below). |
-| **Show Powered By Credit** | Optional. Off by default. When enabled, shows "Powered by Blockstream Technologies Encrypted Contact Form for PGP" at the bottom of the public form, linking to the plugin webpage. Never required for the form to work. |
+| **Show Powered By Credit** | Optional. Off by default. When enabled, shows "Powered by BST Encrypted Contact Form for PGP" at the bottom of the public form, linking to the plugin webpage. Never required for the form to work. |
 
 ### Debug log
 
@@ -106,8 +106,8 @@ Go to **Settings → Encrypted Contact**:
 
 | Shortcode | Output |
 |---|---|
-| `[pgp_ecp_contact_form]` | The encrypted contact form. If no public key is configured, it shows a configuration error instead. |
-| `[pgp_ecp_public_key]` | Your saved ASCII-armored public key in a `<pre>` block (escaped). If no key is saved, it shows "No public key available." |
+| `[bst_encrypted_contact_form_for_pgp]` | The encrypted contact form. If no public key is configured, it shows a configuration error instead. |
+| `[bst_encrypted_contact_form_for_pgp_public_key]` | Your saved ASCII-armored public key in a `<pre>` block (escaped). If no key is saved, it shows "No public key available." |
 
 ## Privacy & security
 
@@ -143,7 +143,7 @@ No other remote resources are loaded. The settings page's "Buy me a coffee" butt
 <details>
 <summary><strong>The form says "PGP encryption is not configured properly".</strong></summary>
 
-Save a valid armored public key under **Settings → Encrypted Contact**.
+Save a valid armored public key under **Settings → BST Encrypted Contact**.
 </details>
 
 <details>
@@ -155,7 +155,7 @@ The PHP `gnupg` extension is missing. Ask your hosting provider to enable it.
 <details>
 <summary><strong>Does it work with Contact Form 7 or other contact form plugins?</strong></summary>
 
-No. This plugin provides its own standalone contact form, placed on any page with `[pgp_ecp_contact_form]`. It does not retrofit, extend, or modify Contact Form 7 or any other third-party contact form plugin.
+No. This plugin provides its own standalone contact form, placed on any page with `[bst_encrypted_contact_form_for_pgp]`. It does not retrofit, extend, or modify Contact Form 7 or any other third-party contact form plugin.
 </details>
 
 <details>
@@ -171,7 +171,7 @@ See **[CHANGELOG.md](CHANGELOG.md)**. Highlights of **2.1.0**:
 - WordPress Coding Standards: 0 errors, 0 warnings (was 1,783 errors, 111 warnings).
 - A private, redacted debug log with View and Delete.
 - GPL-2.0-or-later.
-- The `[pgp_ecp_public_key]` shortcode is restored.
+- The `[bst_encrypted_contact_form_for_pgp_public_key]` shortcode is restored.
 - A new Buy Me a Coffee link.
 
 ## Contributing

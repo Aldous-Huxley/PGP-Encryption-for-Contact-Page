@@ -1,7 +1,7 @@
 <?php
 /**
  * File: class-pgp-ecp-activator.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-activator.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-activator.php
  *
  * @package PGP_ECP
  */
@@ -21,11 +21,11 @@ class PGP_ECP_Activator {
 	 * @return void
 	 */
 	public static function activate() {
-		pgp_ecp_log( 'Activating Blockstream Technologies Encrypted Contact Form for PGP' );
+		pgp_ecp_log( 'Activating BST Encrypted Contact Form for PGP' );
 
 		if ( ! extension_loaded( 'gnupg' ) ) {
 			pgp_ecp_log( 'Activation failed - PHP gnupg extension not loaded.' );
-			wp_die( esc_html__( 'Blockstream Technologies Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it and try again.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) );
+			wp_die( esc_html__( 'BST Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it and try again.', 'bst-encrypted-contact-form-for-pgp' ) );
 		}
 
 		pgp_ecp_migrate_option_keys();

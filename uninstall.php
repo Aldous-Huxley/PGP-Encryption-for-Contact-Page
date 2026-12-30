@@ -1,7 +1,7 @@
 <?php
 /**
  * File: uninstall.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/uninstall.php
+ * Path: bst-encrypted-contact-form-for-pgp/uninstall.php
  *
  * Removes plugin data when the plugin is deleted.
  *

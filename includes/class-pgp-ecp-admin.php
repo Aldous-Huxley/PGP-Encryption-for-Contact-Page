@@ -1,7 +1,7 @@
 <?php
 /**
  * File: class-pgp-ecp-admin.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-admin.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-admin.php
  *
  * @package PGP_ECP
  */
@@ -46,7 +46,7 @@ class PGP_ECP_Admin {
 	 */
 	public function handle_view_log() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to view the debug log.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to view the debug log.', 'bst-encrypted-contact-form-for-pgp' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'pgp_ecp_view_log', 'pgp_ecp_view_log_nonce' );
 
@@ -78,19 +78,19 @@ class PGP_ECP_Admin {
 <head>
 <meta charset="<?php echo esc_attr( get_option( 'blog_charset' ) ); ?>">
 <meta name="robots" content="noindex,nofollow">
-<title><?php esc_html_e( 'Blockstream Technologies Encrypted Contact Form for PGP: debug log', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></title>
+<title><?php esc_html_e( 'BST Encrypted Contact Form for PGP: debug log', 'bst-encrypted-contact-form-for-pgp' ); ?></title>
 <style>body{font-family:sans-serif;margin:1em}pre{white-space:pre-wrap;word-wrap:break-word;background:#f6f7f7;border:1px solid #ccd0d4;padding:1em;font-family:monospace;font-size:12px}</style>
 </head>
 <body>
-<h1><?php esc_html_e( 'Plugin debug log', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></h1>
+<h1><?php esc_html_e( 'Plugin debug log', 'bst-encrypted-contact-form-for-pgp' ); ?></h1>
 		<?php if ( ! $exists ) : ?>
-<p><?php esc_html_e( 'No plugin debug log file exists.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+<p><?php esc_html_e( 'No plugin debug log file exists.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php else : ?>
 <p>
 			<?php
 			printf(
 				/* translators: 1: file path, 2: file size. */
-				esc_html__( 'File: %1$s (%2$s)', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				esc_html__( 'File: %1$s (%2$s)', 'bst-encrypted-contact-form-for-pgp' ),
 				'<code>' . esc_html( $file ) . '</code>',
 				esc_html( size_format( $size, 1 ) )
 			);
@@ -100,7 +100,7 @@ class PGP_ECP_Admin {
 <p><strong>
 				<?php
 				/* translators: %s: size of the displayed part. */
-				printf( esc_html__( 'The log is larger than %s; only the most recent part is shown.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), esc_html( size_format( self::VIEW_LOG_MAX_BYTES ) ) );
+				printf( esc_html__( 'The log is larger than %s; only the most recent part is shown.', 'bst-encrypted-contact-form-for-pgp' ), esc_html( size_format( self::VIEW_LOG_MAX_BYTES ) ) );
 				?>
 </strong></p>
 			<?php endif; ?>
@@ -120,7 +120,7 @@ class PGP_ECP_Admin {
 	 */
 	public function handle_delete_log() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to delete the debug log.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to delete the debug log.', 'bst-encrypted-contact-form-for-pgp' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'pgp_ecp_delete_log', 'pgp_ecp_delete_log_nonce' );
 
@@ -160,9 +160,9 @@ class PGP_ECP_Admin {
 		}
 		$result   = sanitize_key( wp_unslash( $_GET['pgp_ecp_log'] ) );
 		$messages = array(
-			'deleted' => array( 'success', __( 'The plugin debug log was deleted.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ),
-			'missing' => array( 'info', __( 'There was no plugin debug log to delete.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ),
-			'failed'  => array( 'error', __( 'The plugin debug log could not be deleted. Check file permissions.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) ),
+			'deleted' => array( 'success', __( 'The plugin debug log was deleted.', 'bst-encrypted-contact-form-for-pgp' ) ),
+			'missing' => array( 'info', __( 'There was no plugin debug log to delete.', 'bst-encrypted-contact-form-for-pgp' ) ),
+			'failed'  => array( 'error', __( 'The plugin debug log could not be deleted. Check file permissions.', 'bst-encrypted-contact-form-for-pgp' ) ),
 		);
 		if ( ! isset( $messages[ $result ] ) ) {
 			return;
@@ -190,7 +190,7 @@ class PGP_ECP_Admin {
 					esc_html(
 						sprintf(
 							/* translators: 1: log file path, 2: reason. */
-							__( 'Debug logging is enabled but the plugin cannot write its log file %1$s: %2$s.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+							__( 'Debug logging is enabled but the plugin cannot write its log file %1$s: %2$s.', 'bst-encrypted-contact-form-for-pgp' ),
 							$status['file'],
 							$status['error']
 						)
@@ -199,34 +199,34 @@ class PGP_ECP_Admin {
 			}
 		}
 		?>
-		<h2><?php esc_html_e( 'Debug Log', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></h2>
+		<h2><?php esc_html_e( 'Debug Log', 'bst-encrypted-contact-form-for-pgp' ); ?></h2>
 		<p>
 			<?php
 			if ( $exists ) {
 				printf(
 					/* translators: 1: file path, 2: human-readable file size. */
-					esc_html__( 'Log file: %1$s (%2$s)', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+					esc_html__( 'Log file: %1$s (%2$s)', 'bst-encrypted-contact-form-for-pgp' ),
 					'<code>' . esc_html( $file ) . '</code>',
 					esc_html( size_format( (int) filesize( $file ), 1 ) )
 				);
 			} else {
-				esc_html_e( 'No plugin debug log file exists.', 'blockstream-technologies-encrypted-contact-form-for-pgp' );
+				esc_html_e( 'No plugin debug log file exists.', 'bst-encrypted-contact-form-for-pgp' );
 			}
 			?>
 		</p>
-		<p class="description"><?php esc_html_e( 'The plugin writes debug output only to its own protected file (email addresses are redacted). Deleting it does not affect wp-content/debug.log.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<p class="description"><?php esc_html_e( 'The plugin writes debug output only to its own protected file (email addresses are redacted). Deleting it does not affect wp-content/debug.log.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 		$view_url = wp_nonce_url( add_query_arg( 'action', 'pgp_ecp_view_log', admin_url( 'admin-post.php' ) ), 'pgp_ecp_view_log', 'pgp_ecp_view_log_nonce' );
 		if ( $exists ) {
 			printf(
 				'<p><a href="%1$s" class="button" target="_blank" rel="noopener noreferrer">%2$s</a></p>',
 				esc_url( $view_url ),
-				esc_html__( 'View debug log', 'blockstream-technologies-encrypted-contact-form-for-pgp' )
+				esc_html__( 'View debug log', 'bst-encrypted-contact-form-for-pgp' )
 			);
 		} else {
 			printf(
 				'<p><button type="button" class="button" disabled="disabled">%s</button></p>',
-				esc_html__( 'View debug log', 'blockstream-technologies-encrypted-contact-form-for-pgp' )
+				esc_html__( 'View debug log', 'bst-encrypted-contact-form-for-pgp' )
 			);
 		}
 		?>
@@ -235,7 +235,7 @@ class PGP_ECP_Admin {
 			<?php wp_nonce_field( 'pgp_ecp_delete_log', 'pgp_ecp_delete_log_nonce' ); ?>
 			<?php
 			submit_button(
-				__( 'Delete debug log', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				__( 'Delete debug log', 'bst-encrypted-contact-form-for-pgp' ),
 				'delete',
 				'pgp_ecp_delete_log_submit',
 				false,
@@ -276,8 +276,8 @@ class PGP_ECP_Admin {
 	public function add_settings_page() {
 		pgp_ecp_log( 'add_settings_page called' );
 		add_options_page(
-			__( 'Encrypted Contact Form Settings', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
-			__( 'Encrypted Contact', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+			__( 'BST Encrypted Contact Form Settings', 'bst-encrypted-contact-form-for-pgp' ),
+			__( 'BST Encrypted Contact', 'bst-encrypted-contact-form-for-pgp' ),
 			'manage_options',
 			'pgp-ecp-settings',
 			array( $this, 'render_settings_page' )
@@ -302,20 +302,20 @@ class PGP_ECP_Admin {
 
 		add_settings_section(
 			'pgp_ecp_main_section',
-			__( 'Main Settings', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+			__( 'Main Settings', 'bst-encrypted-contact-form-for-pgp' ),
 			array( $this, 'render_main_section' ),
 			'pgp-ecp-settings'
 		);
 
 		$fields = array(
-			'pgp_ecp_public_key'           => array( __( 'PGP Public Key', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_public_key_field' ),
-			'pgp_ecp_recipient_email'      => array( __( 'Recipient Email', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_recipient_email_field' ),
-			'pgp_ecp_admin_url'            => array( __( 'Custom Admin URL', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_admin_url_field' ),
-			'pgp_ecp_enable_debugging'     => array( __( 'Enable Debugging Logs', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_enable_debugging_field' ),
-			'pgp_ecp_enable_turnstile'     => array( __( 'Enable Cloudflare Turnstile', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_enable_turnstile_field' ),
-			'pgp_ecp_turnstile_site_key'   => array( __( 'Cloudflare Turnstile Site Key', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_turnstile_site_key_field' ),
-			'pgp_ecp_turnstile_secret_key' => array( __( 'Cloudflare Turnstile Secret Key', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_turnstile_secret_key_field' ),
-			'pgp_ecp_show_powered_by'      => array( __( 'Show Powered By Credit', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'render_show_powered_by_field' ),
+			'pgp_ecp_public_key'           => array( __( 'PGP Public Key', 'bst-encrypted-contact-form-for-pgp' ), 'render_public_key_field' ),
+			'pgp_ecp_recipient_email'      => array( __( 'Recipient Email', 'bst-encrypted-contact-form-for-pgp' ), 'render_recipient_email_field' ),
+			'pgp_ecp_admin_url'            => array( __( 'Custom Admin URL', 'bst-encrypted-contact-form-for-pgp' ), 'render_admin_url_field' ),
+			'pgp_ecp_enable_debugging'     => array( __( 'Enable Debugging Logs', 'bst-encrypted-contact-form-for-pgp' ), 'render_enable_debugging_field' ),
+			'pgp_ecp_enable_turnstile'     => array( __( 'Enable Cloudflare Turnstile', 'bst-encrypted-contact-form-for-pgp' ), 'render_enable_turnstile_field' ),
+			'pgp_ecp_turnstile_site_key'   => array( __( 'Cloudflare Turnstile Site Key', 'bst-encrypted-contact-form-for-pgp' ), 'render_turnstile_site_key_field' ),
+			'pgp_ecp_turnstile_secret_key' => array( __( 'Cloudflare Turnstile Secret Key', 'bst-encrypted-contact-form-for-pgp' ), 'render_turnstile_secret_key_field' ),
+			'pgp_ecp_show_powered_by'      => array( __( 'Show Powered By Credit', 'bst-encrypted-contact-form-for-pgp' ), 'render_show_powered_by_field' ),
 		);
 
 		foreach ( $fields as $id => $field ) {
@@ -330,7 +330,7 @@ class PGP_ECP_Admin {
 	 */
 	public function render_main_section() {
 		pgp_ecp_log( 'Main Settings section rendered' );
-		echo '<p>' . esc_html__( 'Configure the standalone encrypted contact form below. Place it on any page with the [pgp_ecp_contact_form] shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure the standalone encrypted contact form below. Place it on any page with the [bst_encrypted_contact_form_for_pgp] shortcode. This plugin does not modify Contact Form 7 or other third-party contact form plugins.', 'bst-encrypted-contact-form-for-pgp' ) . '</p>';
 	}
 
 	/**
@@ -378,21 +378,21 @@ class PGP_ECP_Admin {
 
 		// Validate public key.
 		if ( empty( $sanitized['pgp_ecp_public_key'] ) ) {
-			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_empty', __( 'PGP public key is required for form encryption. Please paste a valid key starting with "-----BEGIN PGP PUBLIC KEY BLOCK-----".', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'warning' );
+			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_empty', __( 'PGP public key is required for form encryption. Please paste a valid key starting with "-----BEGIN PGP PUBLIC KEY BLOCK-----".', 'bst-encrypted-contact-form-for-pgp' ), 'warning' );
 		} elseif ( false === strpos( $sanitized['pgp_ecp_public_key'], 'BEGIN PGP PUBLIC KEY BLOCK' ) ) {
-			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', __( 'Invalid PGP public key format. It must start with "-----BEGIN PGP PUBLIC KEY BLOCK-----".', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', __( 'Invalid PGP public key format. It must start with "-----BEGIN PGP PUBLIC KEY BLOCK-----".', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 			$sanitized['pgp_ecp_public_key'] = '';
 		} else {
 			try {
 				$gpg    = new gnupg();
 				$import = $gpg->import( $sanitized['pgp_ecp_public_key'] );
 				if ( ! $import || empty( $import['fingerprint'] ) ) {
-					add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', __( 'The PGP public key could not be imported. Ensure it is a valid armored key.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+					add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', __( 'The PGP public key could not be imported. Ensure it is a valid armored key.', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 					$sanitized['pgp_ecp_public_key'] = '';
 				}
 			} catch ( Exception $e ) {
 				/* translators: %s: error message from gnupg. */
-				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', sprintf( __( 'PGP key import failed: %s', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), esc_html( $e->getMessage() ) ), 'error' );
+				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_key_invalid', sprintf( __( 'PGP key import failed: %s', 'bst-encrypted-contact-form-for-pgp' ), esc_html( $e->getMessage() ) ), 'error' );
 				pgp_ecp_log( 'PGP key import failed: ' . $e->getMessage() );
 				$sanitized['pgp_ecp_public_key'] = '';
 			}
@@ -400,14 +400,14 @@ class PGP_ECP_Admin {
 
 		// Validate email.
 		if ( ! empty( $sanitized['pgp_ecp_recipient_email'] ) && ! is_email( $sanitized['pgp_ecp_recipient_email'] ) ) {
-			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_email_invalid', __( 'Invalid recipient email address.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+			add_settings_error( 'pgp_ecp_options', 'pgp_ecp_email_invalid', __( 'Invalid recipient email address.', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 			$sanitized['pgp_ecp_recipient_email'] = '';
 		}
 
 		// Validate admin URL.
 		if ( ! empty( $sanitized['pgp_ecp_admin_url'] ) ) {
 			if ( ! filter_var( $sanitized['pgp_ecp_admin_url'], FILTER_VALIDATE_URL ) ) {
-				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_admin_url_invalid', __( 'Invalid admin URL. Use a valid URL (e.g., https://example.com/custom-admin) or leave blank to use the default WordPress admin URL.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_admin_url_invalid', __( 'Invalid admin URL. Use a valid URL (e.g., https://example.com/custom-admin) or leave blank to use the default WordPress admin URL.', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 				$sanitized['pgp_ecp_admin_url'] = '';
 			} else {
 				$custom_admin_url = trailingslashit( $sanitized['pgp_ecp_admin_url'] ) . 'admin-ajax.php';
@@ -418,7 +418,7 @@ class PGP_ECP_Admin {
 						'pgp_ecp_options',
 						'pgp_ecp_admin_url_invalid',
 						/* translators: 1: tested URL, 2: error description. */
-						sprintf( __( 'Custom admin URL (%1$s) is invalid (%2$s). Cleared to use default WordPress admin URL.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), esc_html( $custom_admin_url ), esc_html( $error ) ),
+						sprintf( __( 'Custom admin URL (%1$s) is invalid (%2$s). Cleared to use default WordPress admin URL.', 'bst-encrypted-contact-form-for-pgp' ), esc_html( $custom_admin_url ), esc_html( $error ) ),
 						'error'
 					);
 					pgp_ecp_log( 'Custom admin URL invalid during settings save (' . $error . '): ' . $custom_admin_url );
@@ -430,12 +430,12 @@ class PGP_ECP_Admin {
 		// Validate Turnstile keys only if enabled.
 		if ( $sanitized['pgp_ecp_enable_turnstile'] ) {
 			if ( ! empty( $sanitized['pgp_ecp_turnstile_site_key'] ) && ! preg_match( '/^[0-9a-zA-Z._-]+$/', $sanitized['pgp_ecp_turnstile_site_key'] ) ) {
-				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_turnstile_site_key_invalid', __( 'Invalid Cloudflare Turnstile site key. It should contain only alphanumeric characters, dots, hyphens, or underscores.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_turnstile_site_key_invalid', __( 'Invalid Cloudflare Turnstile site key. It should contain only alphanumeric characters, dots, hyphens, or underscores.', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 				$sanitized['pgp_ecp_turnstile_site_key'] = '';
 			}
 
 			if ( ! empty( $sanitized['pgp_ecp_turnstile_secret_key'] ) && ! preg_match( '/^[0-9a-zA-Z._-]+$/', $sanitized['pgp_ecp_turnstile_secret_key'] ) ) {
-				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_turnstile_secret_key_invalid', __( 'Invalid Cloudflare Turnstile secret key. It should contain only alphanumeric characters, dots, hyphens, or underscores.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ), 'error' );
+				add_settings_error( 'pgp_ecp_options', 'pgp_ecp_turnstile_secret_key_invalid', __( 'Invalid Cloudflare Turnstile secret key. It should contain only alphanumeric characters, dots, hyphens, or underscores.', 'bst-encrypted-contact-form-for-pgp' ), 'error' );
 				$sanitized['pgp_ecp_turnstile_secret_key'] = '';
 			}
 		}
@@ -456,7 +456,7 @@ class PGP_ECP_Admin {
 		?>
 		<div class="wrap pgp-ecp-contact-settings-wrap">
 			<div class="pgp-ecp-header">
-				<h1><?php esc_html_e( 'Encrypted Contact Form Settings', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></h1>
+				<h1><?php esc_html_e( 'BST Encrypted Contact Form Settings', 'bst-encrypted-contact-form-for-pgp' ); ?></h1>
 				<?php $this->render_bmc_button(); ?>
 			</div>
 			<?php $this->render_delete_log_notice(); ?>
@@ -514,8 +514,8 @@ class PGP_ECP_Admin {
 			'<a class="pgp-ecp-bmc-button" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="pgp-ecp-bmc-text">%3$s</span><span class="screen-reader-text"> %4$s</span></a>',
 			esc_url( self::BMC_URL ),
 			wp_kses( $svg, $allowed_svg ),
-			esc_html__( 'Buy me a coffee', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
-			esc_html__( '(opens in a new tab)', 'blockstream-technologies-encrypted-contact-form-for-pgp' )
+			esc_html__( 'Buy me a coffee', 'bst-encrypted-contact-form-for-pgp' ),
+			esc_html__( '(opens in a new tab)', 'bst-encrypted-contact-form-for-pgp' )
 		);
 	}
 
@@ -536,7 +536,7 @@ class PGP_ECP_Admin {
 	 * @return string
 	 */
 	private function dashboard_link() {
-		return '<a href="' . esc_url( self::TURNSTILE_DASHBOARD_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Cloudflare Dashboard', 'blockstream-technologies-encrypted-contact-form-for-pgp' ) . '</a>';
+		return '<a href="' . esc_url( self::TURNSTILE_DASHBOARD_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Cloudflare Dashboard', 'bst-encrypted-contact-form-for-pgp' ) . '</a>';
 	}
 
 	/**
@@ -547,11 +547,11 @@ class PGP_ECP_Admin {
 	public function render_public_key_field() {
 		pgp_ecp_log( 'render_public_key_field called' );
 		?>
-		<textarea name="pgp_ecp_options[pgp_ecp_public_key]" rows="14" cols="62" class="large-text" style="width: 100%; max-width: 540px;"><?php echo esc_textarea( $this->get_option_value( 'pgp_ecp_public_key' ) ); ?></textarea>
+		<textarea name="pgp_ecp_options[bst_encrypted_contact_form_for_pgp_public_key]" rows="14" cols="62" class="large-text" style="width: 100%; max-width: 540px;"><?php echo esc_textarea( $this->get_option_value( 'pgp_ecp_public_key' ) ); ?></textarea>
 		<p class="description">
 			<?php
 			echo wp_kses(
-				__( 'Paste your armored PGP public key here (e.g., starts with "-----BEGIN PGP PUBLIC KEY BLOCK-----"). Generate one using <code>gpg --gen-key</code> and export with <code>gpg --armor --export your-email@domain.com</code>. Required for form encryption.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				__( 'Paste your armored PGP public key here (e.g., starts with "-----BEGIN PGP PUBLIC KEY BLOCK-----"). Generate one using <code>gpg --gen-key</code> and export with <code>gpg --armor --export your-email@domain.com</code>. Required for form encryption.', 'bst-encrypted-contact-form-for-pgp' ),
 				array( 'code' => array() )
 			);
 			?>
@@ -568,7 +568,7 @@ class PGP_ECP_Admin {
 		pgp_ecp_log( 'render_recipient_email_field called' );
 		?>
 		<input type="email" name="pgp_ecp_options[pgp_ecp_recipient_email]" value="<?php echo esc_attr( $this->get_option_value( 'pgp_ecp_recipient_email' ) ); ?>" />
-		<p class="description"><?php esc_html_e( 'The email address where encrypted messages will be sent (e.g., your-email@domain.com).', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<p class="description"><?php esc_html_e( 'The email address where encrypted messages will be sent (e.g., your-email@domain.com).', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 
@@ -581,7 +581,7 @@ class PGP_ECP_Admin {
 		pgp_ecp_log( 'render_admin_url_field called' );
 		?>
 		<input type="url" name="pgp_ecp_options[pgp_ecp_admin_url]" value="<?php echo esc_attr( $this->get_option_value( 'pgp_ecp_admin_url' ) ); ?>" style="width: 100%; max-width: 400px;" />
-		<p class="description"><?php esc_html_e( 'Enter a custom admin URL if your WordPress admin panel is not at /wp-admin (e.g., https://example.com/custom-admin). Leave blank to use the default WordPress admin URL. Invalid URLs (e.g., causing 404 errors) will be cleared automatically on save.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Enter a custom admin URL if your WordPress admin panel is not at /wp-admin (e.g., https://example.com/custom-admin). Leave blank to use the default WordPress admin URL. Invalid URLs (e.g., causing 404 errors) will be cleared automatically on save.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 
@@ -594,8 +594,8 @@ class PGP_ECP_Admin {
 		pgp_ecp_log( 'render_enable_debugging_field called' );
 		?>
 		<input type="checkbox" id="pgp_ecp_enable_debugging" name="pgp_ecp_options[pgp_ecp_enable_debugging]" value="1" <?php checked( ! empty( $this->get_option_value( 'pgp_ecp_enable_debugging' ) ) ); ?> />
-		<label for="pgp_ecp_enable_debugging"><?php esc_html_e( 'Enable Debugging Logs', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
-		<p class="description"><?php esc_html_e( 'This option only enables the plugin\'s own private debug log in wp-content/uploads/pgp-ecp-logs/. It does NOT enable WordPress\'s built-in debugging (WP_DEBUG in wp-config.php), does not change WP_DEBUG, and does not write to wp-content/debug.log. Email addresses are redacted in the log. Turn this option off when you have finished troubleshooting.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<label for="pgp_ecp_enable_debugging"><?php esc_html_e( 'Enable Debugging Logs', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
+		<p class="description"><?php esc_html_e( 'This option only enables the plugin\'s own private debug log in wp-content/uploads/pgp-ecp-logs/. It does NOT enable WordPress\'s built-in debugging (WP_DEBUG in wp-config.php), does not change WP_DEBUG, and does not write to wp-content/debug.log. Email addresses are redacted in the log. Turn this option off when you have finished troubleshooting.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 
@@ -609,8 +609,8 @@ class PGP_ECP_Admin {
 		pgp_ecp_log( 'render_enable_turnstile_field called' );
 		?>
 		<input type="checkbox" id="pgp_ecp_enable_turnstile" name="pgp_ecp_options[pgp_ecp_enable_turnstile]" value="1" <?php checked( ! empty( $this->get_option_value( 'pgp_ecp_enable_turnstile' ) ) ); ?> />
-		<label for="pgp_ecp_enable_turnstile"><?php esc_html_e( 'Enable Cloudflare Turnstile CAPTCHA for the contact form', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
-		<p class="description"><?php esc_html_e( 'Check to enable Turnstile CAPTCHA. Uncheck to disable CAPTCHA and allow form submissions without verification.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<label for="pgp_ecp_enable_turnstile"><?php esc_html_e( 'Enable Cloudflare Turnstile CAPTCHA for the contact form', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
+		<p class="description"><?php esc_html_e( 'Check to enable Turnstile CAPTCHA. Uncheck to disable CAPTCHA and allow form submissions without verification.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 
@@ -628,7 +628,7 @@ class PGP_ECP_Admin {
 			<?php
 			printf(
 				/* translators: %s: link to the Cloudflare dashboard. */
-				esc_html__( 'Enter your Cloudflare Turnstile site key (obtain from the %s). Typically 40 characters starting with "0x4".', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				esc_html__( 'Enter your Cloudflare Turnstile site key (obtain from the %s). Typically 40 characters starting with "0x4".', 'bst-encrypted-contact-form-for-pgp' ),
 				wp_kses_post( $this->dashboard_link() )
 			);
 			?>
@@ -650,7 +650,7 @@ class PGP_ECP_Admin {
 			<?php
 			printf(
 				/* translators: %s: link to the Cloudflare dashboard. */
-				esc_html__( 'Enter your Cloudflare Turnstile secret key (obtain from the %s). Typically 40 characters starting with "1x" or "2x". Keep this secure.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ),
+				esc_html__( 'Enter your Cloudflare Turnstile secret key (obtain from the %s). Typically 40 characters starting with "1x" or "2x". Keep this secure.', 'bst-encrypted-contact-form-for-pgp' ),
 				wp_kses_post( $this->dashboard_link() )
 			);
 			?>
@@ -667,8 +667,8 @@ class PGP_ECP_Admin {
 		pgp_ecp_log( 'render_show_powered_by_field called' );
 		?>
 		<input type="checkbox" id="pgp_ecp_show_powered_by" name="pgp_ecp_options[pgp_ecp_show_powered_by]" value="1" <?php checked( ! empty( $this->get_option_value( 'pgp_ecp_show_powered_by' ) ) ); ?> />
-		<label for="pgp_ecp_show_powered_by"><?php esc_html_e( 'Show a "Powered by" credit at the bottom of the public contact form', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></label>
-		<p class="description"><?php esc_html_e( 'Optional. This credit is off by default and is never required for the form to work. Check this box only if you want visitors to see a link to the plugin webpage.', 'blockstream-technologies-encrypted-contact-form-for-pgp' ); ?></p>
+		<label for="pgp_ecp_show_powered_by"><?php esc_html_e( 'Show a "Powered by" credit at the bottom of the public contact form', 'bst-encrypted-contact-form-for-pgp' ); ?></label>
+		<p class="description"><?php esc_html_e( 'Optional. This credit is off by default and is never required for the form to work. Check this box only if you want visitors to see a link to the plugin webpage.', 'bst-encrypted-contact-form-for-pgp' ); ?></p>
 		<?php
 	}
 }

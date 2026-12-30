@@ -1,7 +1,7 @@
 <?php
 /**
  * File: class-pgp-ecp-encryption.php
- * Path: blockstream-technologies-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-encryption.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-encryption.php
  *
  * @package PGP_ECP
  */
