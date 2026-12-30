@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea for PGP Encryption for Contact Page
+description: Suggest an idea for BST Encrypted Contact Form for PGP
 labels: ["enhancement"]
 body:
   - type: textarea

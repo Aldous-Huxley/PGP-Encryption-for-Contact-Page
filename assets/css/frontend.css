@@ -1,5 +1,5 @@
 /* File: frontend.css */
-/* Path: pgp-encryption-for-contact-page/assets/css/frontend.css */
+/* Path: bst-encrypted-contact-form-for-pgp/assets/css/frontend.css */
 
 #pgp-ecp-contact-form {
     max-width: 600px;
@@ -65,7 +65,18 @@
     padding: 10px;
     border-radius: 4px;
 }
-/* [pgp_public_key] shortcode output. */
+.pgp-ecp-powered-by {
+    max-width: 600px;
+    margin: 8px auto 0;
+    text-align: center;
+    font-size: 12px;
+}
+
+.pgp-ecp-powered-by a {
+    color: #666;
+}
+
+/* [bst_encrypted_contact_form_for_pgp_public_key] shortcode output. */
 .pgp-ecp-public-key {
     max-width: 100%;
     overflow-x: auto;

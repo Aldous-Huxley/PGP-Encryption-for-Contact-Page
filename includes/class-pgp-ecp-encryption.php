@@ -1,9 +1,9 @@
 <?php
 /**
  * File: class-pgp-ecp-encryption.php
- * Path: pgp-encryption-for-contact-page/includes/class-pgp-ecp-encryption.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-encryption.php
  *
- * @package PGP_Encryption_For_Contact_Page
+ * @package PGP_ECP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,7 +43,7 @@ class PGP_ECP_Encryption {
 		pgp_ecp_log( 'PGP_ECP_Encryption constructor called' );
 		$this->gpg         = new gnupg();
 		$options           = get_option( 'pgp_ecp_options', array() );
-		$this->public_key  = isset( $options['pgp_public_key'] ) ? $options['pgp_public_key'] : '';
+		$this->public_key  = isset( $options['pgp_ecp_public_key'] ) ? $options['pgp_ecp_public_key'] : '';
 		$this->fingerprint = null;
 	}
 

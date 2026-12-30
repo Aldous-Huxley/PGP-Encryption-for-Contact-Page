@@ -1,9 +1,9 @@
 <?php
 /**
  * File: class-pgp-ecp-deactivator.php
- * Path: pgp-encryption-for-contact-page/includes/class-pgp-ecp-deactivator.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-deactivator.php
  *
- * @package PGP_Encryption_For_Contact_Page
+ * @package PGP_ECP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,7 +21,7 @@ class PGP_ECP_Deactivator {
 	 * @return void
 	 */
 	public static function deactivate() {
-		pgp_ecp_log( 'Deactivating PGP Encryption for Contact Page' );
+		pgp_ecp_log( 'Deactivating BST Encrypted Contact Form for PGP' );
 
 		// Clean up temporary data.
 		delete_transient( 'pgp_ecp_temp_data' );

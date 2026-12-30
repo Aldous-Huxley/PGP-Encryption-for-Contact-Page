@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with PGP Encryption for Contact Page
+description: Report a problem with BST Encrypted Contact Form for PGP
 labels: ["bug"]
 body:
   - type: markdown
@@ -18,7 +18,7 @@ body:
     id: wp-version
     attributes:
       label: WordPress version
-      placeholder: "7.1"
+      placeholder: "7.2"
     validations:
       required: true
   - type: input
@@ -40,7 +40,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Go to Settings > PGP Encryption
+        1. Go to Settings > BST Encrypted Contact
         2. ...
     validations:
       required: true

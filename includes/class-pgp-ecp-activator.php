@@ -1,9 +1,9 @@
 <?php
 /**
  * File: class-pgp-ecp-activator.php
- * Path: pgp-encryption-for-contact-page/includes/class-pgp-ecp-activator.php
+ * Path: bst-encrypted-contact-form-for-pgp/includes/class-pgp-ecp-activator.php
  *
- * @package PGP_Encryption_For_Contact_Page
+ * @package PGP_ECP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,24 +21,27 @@ class PGP_ECP_Activator {
 	 * @return void
 	 */
 	public static function activate() {
-		pgp_ecp_log( 'Activating PGP Encryption for Contact Page' );
+		pgp_ecp_log( 'Activating BST Encrypted Contact Form for PGP' );
 
 		if ( ! extension_loaded( 'gnupg' ) ) {
 			pgp_ecp_log( 'Activation failed - PHP gnupg extension not loaded.' );
-			wp_die( esc_html__( 'PGP Encryption for Contact Page requires the PHP gnupg extension. Please install it and try again.', 'pgp-encryption-for-contact-page' ) );
+			wp_die( esc_html__( 'BST Encrypted Contact Form for PGP requires the PHP gnupg extension. Please install it and try again.', 'bst-encrypted-contact-form-for-pgp' ) );
 		}
+
+		pgp_ecp_migrate_option_keys();
 
 		// Set default options.
 		$options = get_option( 'pgp_ecp_options', array() );
 		if ( empty( $options ) ) {
 			$options = array(
-				'pgp_public_key'           => '',
-				'pgp_recipient_email'      => '',
-				'pgp_admin_url'            => '',
-				'pgp_enable_debugging'     => 0,
-				'pgp_enable_turnstile'     => 0,
-				'pgp_turnstile_site_key'   => '',
-				'pgp_turnstile_secret_key' => '',
+				'pgp_ecp_public_key'           => '',
+				'pgp_ecp_recipient_email'      => '',
+				'pgp_ecp_admin_url'            => '',
+				'pgp_ecp_enable_debugging'     => 0,
+				'pgp_ecp_enable_turnstile'     => 0,
+				'pgp_ecp_turnstile_site_key'   => '',
+				'pgp_ecp_turnstile_secret_key' => '',
+				'pgp_ecp_show_powered_by'      => 0,
 			);
 			update_option( 'pgp_ecp_options', $options );
 			pgp_ecp_log( 'Default options set during activation' );
